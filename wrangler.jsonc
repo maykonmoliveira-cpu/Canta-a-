@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.artifact.workers.dev/wrangler/config-schema.json",
+  "name": "canta-a",
+  "main": "./worker.js",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
