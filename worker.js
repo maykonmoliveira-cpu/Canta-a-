@@ -23,11 +23,11 @@ export default {
         const ranked = (Array.isArray(records) ? records : []).map(record => {
           const recordTitle = normalize(record.trackName);
           const recordArtist = normalize(record.artistName);
-          const titleMatch = recordTitle === wantedTitle ? 2 : (recordTitle.includes(wantedTitle) || wantedTitle.includes(recordTitle) ? 1 : 0);
-          const artistMatch = !wantedArtist || recordArtist === wantedArtist ? 2 : (recordArtist.includes(wantedArtist) || wantedArtist.includes(recordArtist) ? 1 : 0);
-          return { record, score: titleMatch * 3 + artistMatch + (record.syncedLyrics ? 2 : 0) };
-        }).filter(item => item.score >= (wantedArtist ? 5 : 4)).sort((a,b) => b.score-a.score);
-        const match = ranked.find(item => item.record.syncedLyrics && !item.record.instrumental)?.record;
+          const titleMatch = recordTitle === wantedTitle;
+          const artistMatch = !wantedArtist || recordArtist === wantedArtist;
+          return { record, exactMatch: titleMatch && artistMatch };
+        }).filter(item => item.exactMatch && item.record.syncedLyrics && !item.record.instrumental);
+        const match = ranked[0]?.record;
         if (!match) return Response.json({ found: false, reason: "Não encontramos uma letra sincronizada para esta gravação. Tente outra versão da música." }, { headers: { "Cache-Control": "public, max-age=120" } });
         return Response.json({
           found: true,
