@@ -16,7 +16,7 @@ export default {
         if (response.status === 429) return Response.json({ error: "Muitas buscas de letras. Aguarde um pouco e tente novamente." }, { status: 429, headers: { "Retry-After": response.headers.get("Retry-After") || "2" } });
         if (!response.ok) return Response.json({ error: "O serviço de letras está temporariamente indisponível." }, { status: 502 });
         const records = await response.json();
-        const normalize = value => (value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+        const normalize = value => (value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
         const wantedTitle = normalize(title);
         const wantedArtist = normalize(artist);
         const ranked = (Array.isArray(records) ? records : []).map(record => {
