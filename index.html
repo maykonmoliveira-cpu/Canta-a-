@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10101a"><meta name="description" content="Canta aê! — seu palco começa aqui.">
+<title>Canta aê! — Seu palco começa aqui</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b12;--panel:#151521;--panel2:#1c1c2b;--text:#f8f7ff;--muted:#aaa8bd;--purple:#9b6cff;--pink:#f05ab5;--line:#2b293a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#38205e 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;min-height:100vh;padding-bottom:90px}
+header{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#0b0b12eF;backdrop-filter:blur(18px);z-index:4;border-bottom:1px solid #ffffff0c}
+.brand{font-size:25px;font-weight:900;letter-spacing:-1.2px}.brand span{color:var(--pink)}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));font-weight:800}
+main{max-width:760px;margin:auto;padding:18px 18px 30px}.eyebrow{color:#c9aaff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}
+.hero{padding:25px 22px 24px;border-radius:25px;background:linear-gradient(125deg,#45206f,#a13e91 60%,#e45c9d);position:relative;overflow:hidden;box-shadow:0 18px 55px #7c2b8330}.hero:after{content:"♫";position:absolute;right:18px;top:-35px;font-size:190px;opacity:.12;font-weight:900}.hero h1{font-size:35px;line-height:1.05;letter-spacing:-1.5px;margin:10px 0}.hero p{color:#f8eafa;margin:8px 0 18px}.primary{border:0;background:white;color:#52236c;padding:13px 18px;border-radius:14px;font-weight:850;font-size:14px;cursor:pointer}
+.search{margin:22px 0 24px;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:0 14px}.search input{width:100%;background:transparent;border:0;outline:0;color:white;padding:15px 0;font-size:15px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}.section-head h2{font-size:19px;margin:0}.section-head button{background:none;border:0;color:#c9aaff;font-weight:700}
+.chips{display:flex;gap:8px;overflow:auto;padding-bottom:5px}.chip{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 14px;font-size:13px}.chip.active{background:#43245e;border-color:#9b6cff;color:white}
+.song-list{display:grid;gap:10px}.song{display:flex;align-items:center;gap:12px;padding:10px;background:var(--panel);border:1px solid #ffffff0a;border-radius:16px}.cover{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#58328b,#d45a9d);flex-shrink:0}.song-info{min-width:0;flex:1}.song-info b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song-info small{display:block;color:var(--muted);margin-top:4px}.play,.heart{border:0;border-radius:50%;width:39px;height:39px;background:var(--panel2);color:white;font-size:17px;cursor:pointer}.heart{color:#f18abc}.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border-radius:15px}
+.player{position:fixed;bottom:66px;left:12px;right:12px;max-width:736px;margin:auto;background:#242033;border:1px solid #514064;border-radius:17px;padding:11px 13px;display:none;align-items:center;gap:10px;z-index:5;box-shadow:0 12px 35px #0008}.player.show{display:flex}.player .song-info{flex:1}.player small{font-size:11px}.player button{border:0;background:transparent;color:white;font-size:20px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#11111beF;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom));z-index:6;backdrop-filter:blur(18px)}nav button{background:none;border:0;color:var(--muted);font-size:11px;display:grid;gap:4px;justify-items:center}nav button strong{font-size:19px}nav button.active{color:#d1a6ff}
+.notice{margin-top:24px;color:#77748a;text-align:center;font-size:11px;line-height:1.5}
+@media(min-width:650px){main{padding-top:28px}.hero{padding:34px}.hero h1{font-size:43px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Canta <span>aê!</span></div><div class="avatar">♪</div></header>
+<main>
+<section class="hero"><div class="eyebrow">Seu palco começa aqui</div><h1>Solte a voz.<br>Viva a música.</h1><p>Escolha uma música e transforme qualquer momento em show.</p><button class="primary" onclick="document.querySelector('#busca').focus()">Encontrar minha música&nbsp; ↗</button></section>
+<div class="search"><span>⌕</span><input id="busca" placeholder="Buscar música ou artista..." autocomplete="off"></div>
+<div class="section-head"><h2>Explore os estilos</h2></div>
+<div class="chips" id="chips"><button class="chip active" data-style="Todos">Todos</button><button class="chip" data-style="Pop">Pop</button><button class="chip" data-style="Sertanejo">Sertanejo</button><button class="chip" data-style="Rock">Rock</button><button class="chip" data-style="MPB">MPB</button><button class="chip" data-style="Pagode">Pagode</button></div>
+<div class="section-head"><h2 id="listTitle">Em destaque</h2><button id="favToggle">♡ Favoritas</button></div>
+<div class="song-list" id="songs"></div>
+<div class="notice">Canta aê! está em versão inicial de demonstração. As faixas exibidas são exemplos; músicas comerciais e gravações serão adicionadas com licenciamento adequado.</div>
+</main>
+<div class="player" id="player"><div class="cover">♫</div><div class="song-info"><b id="nowTitle">—</b><small id="nowArtist">Escolha uma música</small></div><button id="pause">Ⅱ</button></div>
+<nav><button class="active" data-tab="Início"><strong>⌂</strong>Início</button><button data-tab="Explorar"><strong>⌕</strong>Explorar</button><button data-tab="Gravar"><strong>●</strong>Gravar</button><button data-tab="Perfil"><strong>◉</strong>Perfil</button></nav>
+<script>
+const catalog=[
+{title:"Evidências",artist:"Chitãozinho & Xororó",style:"Sertanejo",emoji:"🎤"},
+{title:"Tempo Perdido",artist:"Legião Urbana",style:"Rock",emoji:"🎸"},
+{title:"Ainda Bem",artist:"Marisa Monte",style:"MPB",emoji:"✨"},
+{title:"Anna Júlia",artist:"Los Hermanos",style:"Rock",emoji:"🎶"},
+{title:"Dona Maria",artist:"Thiago Brava",style:"Sertanejo",emoji:"💜"},
+{title:"Deixa Acontecer",artist:"Grupo Revelação",style:"Pagode",emoji:"🥁"},
+{title:"Amei Te Ver",artist:"Tiago Iorc",style:"MPB",emoji:"🌙"},
+{title:"Várias Queixas",artist:"Gilsons",style:"Pop",emoji:"☀️"}
+];
+let style="Todos",favorites=new Set(),showFav=false,current=null,playing=false;
+const songs=document.querySelector('#songs'),search=document.querySelector('#busca');
+function render(){let q=search.value.toLocaleLowerCase('pt-BR');let list=catalog.filter(s=>(style==='Todos'||s.style===style)&&(!showFav||favorites.has(s.title))&&(s.title.toLocaleLowerCase('pt-BR').includes(q)||s.artist.toLocaleLowerCase('pt-BR').includes(q)));songs.innerHTML=list.length?list.map(s=>'<article class="song"><div class="cover">'+s.emoji+'</div><div class="song-info"><b>'+s.title+'</b><small>'+s.artist+' · '+s.style+'</small></div><button class="heart" aria-label="Favoritar" data-heart="'+s.title+'">'+(favorites.has(s.title)?'♥':'♡')+'</button><button class="play" aria-label="Selecionar música" data-play="'+s.title+'">▶</button></article>').join(''):'<div class="empty">Nenhuma música encontrada. Tente outra busca.</div>';document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>playSong(b.dataset.play));document.querySelectorAll('[data-heart]').forEach(b=>b.onclick=()=>{favorites.has(b.dataset.heart)?favorites.delete(b.dataset.heart):favorites.add(b.dataset.heart);render()})}
+function playSong(title){current=catalog.find(s=>s.title===title);playing=true;document.querySelector('#nowTitle').textContent=current.title;document.querySelector('#nowArtist').textContent=current.artist+' · Demonstração';document.querySelector('#player').classList.add('show');document.querySelector('#pause').textContent='Ⅱ'}
+search.addEventListener('input',render);
+document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{style=b.dataset.style;document.querySelectorAll('[data-style]').forEach(x=>x.classList.toggle('active',x===b));render()});
+document.querySelector('#favToggle').onclick=()=>{showFav=!showFav;document.querySelector('#favToggle').textContent=showFav?'Ver todas':'♡ Favoritas';document.querySelector('#listTitle').textContent=showFav?'Suas favoritas':'Em destaque';render()};
+document.querySelector('#pause').onclick=()=>{playing=!playing;document.querySelector('#pause').textContent=playing?'Ⅱ':'▶'};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.tab==='Gravar')alert('A gravação com microfone será ativada na próxima etapa.');else if(b.dataset.tab!=='Início')alert(b.dataset.tab+' será desenvolvido na próxima etapa.');});
+render();
+</script>
+</body></html>
