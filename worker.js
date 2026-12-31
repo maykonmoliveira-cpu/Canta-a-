@@ -11,7 +11,8 @@ export default {
         const params = new URLSearchParams({ track_name: title });
         if (artist) params.set("artist_name", artist);
         const response = await fetch("https://lrclib.net/api/search?" + params.toString(), {
-          headers: { "Accept": "application/json", "Lrclib-Client": "Canta-ae/1.0 (https://github.com/maykonmoliveira-cpu/Canta-a-)" }
+          headers: { "Accept": "application/json", "Lrclib-Client": "Canta-ae/1.0 (https://github.com/maykonmoliveira-cpu/Canta-a-)" },
+          signal: AbortSignal.timeout(10000)
         });
         if (response.status === 429) return Response.json({ error: "Muitas buscas de letras. Aguarde um pouco e tente novamente." }, { status: 429, headers: { "Retry-After": response.headers.get("Retry-After") || "2" } });
         if (!response.ok) return Response.json({ error: "O serviço de letras está temporariamente indisponível." }, { status: 502 });
